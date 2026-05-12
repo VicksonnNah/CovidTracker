@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>COVID Country Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="masthead" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Global country search</p>
+          <h1 id="page-title">COVID case tracker</h1>
+          <p class="subhead">
+            Search any supported country and review confirmed cases, deaths, recoveries, testing totals, and recent trends from disease.sh.
+          </p>
+        </div>
+        <div class="status-panel" aria-live="polite">
+          <span class="status-dot" id="status-dot"></span>
+          <div>
+            <span class="status-label" id="connection-status">Loading data</span>
+            <span class="status-time" id="updated-at">Checking API...</span>
+          </div>
+          <button class="icon-button" id="refresh-button" type="button" aria-label="Refresh data" title="Refresh data">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 1-15.36 6.36M3 12A9 9 0 0 1 18.36 5.64M18 2v4h-4M6 22v-4h4"></path>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="search-panel" aria-label="Country search">
+        <form class="country-form" id="country-form">
+          <label for="country-search">Country</label>
+          <div class="search-row">
+            <input id="country-search" name="country-search" type="search" list="country-options" autocomplete="off" placeholder="Search a country, e.g. Singapore">
+            <datalist id="country-options"></datalist>
+            <button class="search-button" type="submit">View country</button>
+          </div>
+          <p id="country-help">Start typing to filter countries. Singapore loads by default.</p>
+        </form>
+      </section>
+
+      <section class="hero-grid" aria-label="Selected country COVID overview">
+        <article class="primary-stat">
+          <div class="stat-topline">
+            <span>Total confirmed</span>
+            <span id="case-rate">-- per million</span>
+          </div>
+          <strong id="confirmed-total">--</strong>
+          <div class="stat-foot">
+            <span>Deaths: <b id="death-total">--</b></span>
+            <span>Recovered: <b id="recovered-total">--</b></span>
+          </div>
+        </article>
+
+        <div class="country-card" aria-label="Selected country facts">
+          <div class="flag-frame">
+            <img id="country-flag" alt="" src="">
+          </div>
+          <div>
+            <p id="country-name">Selected country</p>
+            <strong id="population">--</strong>
+            <span>Population tracked by API</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="metric-grid" aria-label="Key metrics">
+        <article class="metric-card">
+          <span class="metric-label">Active estimate</span>
+          <strong id="active-estimate">--</strong>
+          <small>Reported active cases from the selected country.</small>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Fatality ratio</span>
+          <strong id="fatality-ratio">--</strong>
+          <small>Deaths divided by confirmed cases.</small>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Tests</span>
+          <strong id="test-total">--</strong>
+          <small id="test-context">Total tests reported by the API.</small>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Today</span>
+          <strong id="today-cases">--</strong>
+          <small id="today-context">New confirmed cases in the latest report.</small>
+        </article>
+      </section>
+
+      <section class="chart-grid">
+        <article class="chart-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Recent confirmed trend</h2>
+              <p id="trend-summary">Waiting for historical data.</p>
+            </div>
+            <span id="trend-window">30 days</span>
+          </div>
+          <canvas id="confirmed-chart" width="900" height="360" aria-label="Confirmed case trend"></canvas>
+        </article>
+
+        <article class="chart-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Deaths trend</h2>
+              <p id="death-summary">Waiting for historical data.</p>
+            </div>
+            <span>30 days</span>
+          </div>
+          <canvas id="deaths-chart" width="900" height="360" aria-label="Death trend"></canvas>
+        </article>
+      </section>
+
+      <section class="details-strip" aria-label="Data source details">
+        <div>
+          <span>Source</span>
+          <a href="https://disease.sh/docs/" target="_blank" rel="noreferrer">disease.sh COVID-19 API</a>
+        </div>
+        <div>
+          <span>Selected country</span>
+          <strong id="selected-country">Singapore</strong>
+        </div>
+        <div>
+          <span>Cache</span>
+          <strong>10 minutes</strong>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
